@@ -257,18 +257,20 @@ public abstract class AbstractVersionsDependencyUpdaterMojo extends AbstractVers
     }
 
     /**
-     * Try to find the dependency artifact that matches the given dependency.
+     * Try to find the dependency artifact that matches the given dependency. The artifact is created from the
+     * project's effective dependency with the same groupId, artifactId, type and classifier, so it carries the
+     * effective version and scope.
      *
      * @param dependency Dependency
      * @return Artifact
      * @since 1.0-alpha-3
      */
     protected Optional<Artifact> findArtifact(Dependency dependency) {
-        return Optional.ofNullable(getProject().getDependencyArtifacts())
-                // no mutation, so parallelStream is safe
-                .flatMap(artifacts -> artifacts.parallelStream()
-                        .filter(artifact -> compare(artifact, dependency))
-                        .findAny());
+        return Optional.ofNullable(getProject().getDependencies())
+                .flatMap(dependencies -> dependencies.stream()
+                        .filter(candidate -> compare(candidate, dependency))
+                        .findFirst())
+                .map(artifactFactory::createArtifact);
     }
 
     /**
@@ -389,24 +391,17 @@ public abstract class AbstractVersionsDependencyUpdaterMojo extends AbstractVers
     }
 
     /**
-     * Compare and artifact to a dependency. Returns true only if the groupId, artifactId, type, and classifier are all
-     * equal.
+     * Compare two dependencies. Returns true only if the groupId, artifactId, type, and classifier are all equal.
      *
-     * @param artifact Artifact
-     * @param dep      Dependency
-     * @return true if artifact and dep refer to the same artifact
+     * @param candidate Dependency of the project
+     * @param dep       Dependency
+     * @return true if both refer to the same artifact
      */
-    private boolean compare(Artifact artifact, Dependency dep) {
-        if (!Objects.equals(artifact.getGroupId(), dep.getGroupId())) {
-            return false;
-        }
-        if (!Objects.equals(artifact.getArtifactId(), dep.getArtifactId())) {
-            return false;
-        }
-        if (!Objects.equals(artifact.getType(), dep.getType())) {
-            return false;
-        }
-        return Objects.equals(artifact.getClassifier(), dep.getClassifier());
+    private boolean compare(Dependency candidate, Dependency dep) {
+        return Objects.equals(candidate.getGroupId(), dep.getGroupId())
+                && Objects.equals(candidate.getArtifactId(), dep.getArtifactId())
+                && Objects.equals(candidate.getType(), dep.getType())
+                && Objects.equals(candidate.getClassifier(), dep.getClassifier());
     }
 
     /**
