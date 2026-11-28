@@ -114,3 +114,10 @@ While this example will only process the `project/dependencies` section of your 
 mvn versions:resolve-ranges -DprocessDependencyManagement=false
 ```
 
+A range that matches no available version is left in place and reported as a warning. Set the
+`failIfNotResolved` parameter to fail the build instead:
+
+```sh
+mvn versions:resolve-ranges -DfailIfNotResolved=true
+```
+
