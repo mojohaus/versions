@@ -20,9 +20,13 @@ import java.nio.file.Files;
 
 import org.apache.maven.api.plugin.testing.Basedir;
 import org.apache.maven.api.plugin.testing.InjectMojo;
+import org.apache.maven.api.plugin.testing.MojoParameter;
+import org.apache.maven.plugin.MojoExecutionException;
 import org.junit.jupiter.api.Test;
 
 import static org.codehaus.mojo.versions.utils.TextAssertions.assertTextContains;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Scenarios of the {@code resolve-ranges} goal that used to be integration tests. Each test runs the POM of the
@@ -40,6 +44,48 @@ class ResolveRangesMojoScenarioTest {
 
         String pom = new String(Files.readAllBytes(mojo.getProject().getFile().toPath()), StandardCharsets.UTF_8);
         // [1.1, 2.0) of dummy-impl and [1.1.2, 1.1.3 ] of dummy-api, with a space before the bracket
+        assertTextContains(pom, "<version>1.4</version>", "<version>1.1.3</version>");
+    }
+
+    @Test
+    @InjectMojo(goal = "resolve-ranges", pom = "unresolved-dependency/pom.xml")
+    void leavesAnUnresolvableRangeInPlaceByDefault(ResolveRangesMojo mojo) throws Exception {
+        mojo.repositorySystem = ItRepository.repositorySystem();
+        mojo.execute();
+
+        String pom = new String(Files.readAllBytes(mojo.getProject().getFile().toPath()), StandardCharsets.UTF_8);
+        assertTextContains(pom, "<version>[98.0,99.0]</version>");
+    }
+
+    @Test
+    @InjectMojo(goal = "resolve-ranges", pom = "unresolved-dependency/pom.xml")
+    @MojoParameter(name = "failIfNotResolved", value = "true")
+    void failsOnAnUnresolvableDependencyRange(ResolveRangesMojo mojo) {
+        mojo.repositorySystem = ItRepository.repositorySystem();
+
+        MojoExecutionException e = assertThrows(MojoExecutionException.class, mojo::execute);
+        assertTrue(e.getMessage().contains("localhost:dummy-api"), e.getMessage());
+    }
+
+    @Test
+    @InjectMojo(goal = "resolve-ranges", pom = "unresolved-property/pom.xml")
+    @MojoParameter(name = "failIfNotResolved", value = "true")
+    @MojoParameter(name = "processDependencies", value = "false")
+    void failsOnAnUnresolvablePropertyRange(ResolveRangesMojo mojo) {
+        mojo.repositorySystem = ItRepository.repositorySystem();
+
+        MojoExecutionException e = assertThrows(MojoExecutionException.class, mojo::execute);
+        assertTrue(e.getMessage().contains("${api}"), e.getMessage());
+    }
+
+    @Test
+    @InjectMojo(goal = "resolve-ranges", pom = "resolve-ranges-001/pom.xml")
+    @MojoParameter(name = "failIfNotResolved", value = "true")
+    void resolvableRangesPassWithFailIfNotResolved(ResolveRangesMojo mojo) throws Exception {
+        mojo.repositorySystem = ItRepository.repositorySystem();
+        mojo.execute();
+
+        String pom = new String(Files.readAllBytes(mojo.getProject().getFile().toPath()), StandardCharsets.UTF_8);
         assertTextContains(pom, "<version>1.4</version>", "<version>1.1.3</version>");
     }
 }

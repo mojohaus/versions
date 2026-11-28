@@ -153,6 +153,15 @@ public class ResolveRangesMojo extends AbstractVersionsDependencyUpdaterMojo {
     @Parameter(property = "processParent", defaultValue = "false")
     private boolean processParent;
 
+    /**
+     * Whether to fail the build if a version range cannot be resolved to a version. By default the goal logs a
+     * warning and leaves the range in place.
+     *
+     * @since 2.26.0
+     */
+    @Parameter(property = "failIfNotResolved", defaultValue = "false")
+    private boolean failIfNotResolved;
+
     // ------------------------------ FIELDS ------------------------------
 
     /**
@@ -261,7 +270,7 @@ public class ResolveRangesMojo extends AbstractVersionsDependencyUpdaterMojo {
                     if (latestVersion != null) {
                         artifactVersion = latestVersion.toString();
                     } else {
-                        getLog().warn("Not updating version " + artifact + " : could not resolve any versions");
+                        notResolved(artifact.toString());
                     }
                 }
 
@@ -311,7 +320,7 @@ public class ResolveRangesMojo extends AbstractVersionsDependencyUpdaterMojo {
                         if (latestVersion != null) {
                             artifactVersion = latestVersion.toString();
                         } else {
-                            getLog().warn("Not updating version " + artifact + " : could not resolve any versions");
+                            notResolved(artifact.toString());
                         }
                     }
 
@@ -334,6 +343,20 @@ public class ResolveRangesMojo extends AbstractVersionsDependencyUpdaterMojo {
                 }
             }
         }
+    }
+
+    /**
+     * Reports a version range that matches no available version.
+     *
+     * @param subject the artifact or property holding the range
+     * @throws MojoExecutionException if {@link #failIfNotResolved} is set
+     */
+    private void notResolved(String subject) throws MojoExecutionException {
+        String message = "Not updating version " + subject + " : could not resolve any versions";
+        if (failIfNotResolved) {
+            throw new MojoExecutionException(message);
+        }
+        getLog().warn(message);
     }
 
     private void resolvePropertyRanges(MutableXMLStreamReader pom) throws XMLStreamException, MojoExecutionException {
@@ -382,6 +405,17 @@ public class ResolveRangesMojo extends AbstractVersionsDependencyUpdaterMojo {
             }
             // TODO: Check if we could add allowDowngrade ?
             try {
+                if (failIfNotResolved
+                        && version.getNewestVersion(
+                                        currentVersion,
+                                        property,
+                                        getAllowSnapshots(),
+                                        reactorProjects,
+                                        false,
+                                        unchangedSegment1)
+                                == null) {
+                    notResolved("${" + property.getName() + "} " + currentVersion);
+                }
                 updatePropertyToNewestVersion(pom, property, version, currentVersion, false, unchangedSegment1);
             } catch (InvalidSegmentException | InvalidVersionSpecificationException e) {
                 getLog().warn(String.format(
