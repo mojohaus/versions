@@ -1,7 +1,3 @@
-title: Fixing a multi-module build
-author: Stephen Connolly
-date: 2008-09-25
-
 <!---
 Copyright MojoHaus and Contributors
 

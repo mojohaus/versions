@@ -1,7 +1,3 @@
-title: Writing Extensions for the Versions Plugin
-author: Slawomir Jaranowski
-date: 2022-11-20
-
 Writing Extensions for the Versions Plugin
 ==========================================
 

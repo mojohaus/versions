@@ -1,7 +1,3 @@
-title: Recording Changes
-author: Mark Raynsford
-date: 2020-06-27
-
 <!---
 Copyright MojoHaus and Contributors
 

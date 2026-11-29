@@ -1,7 +1,3 @@
-title: Max Dependency Updates
-author: Andrzej Jarmoniuk
-date: 2022-10-27
-
 <!---
 Copyright MojoHaus and Contributors
 

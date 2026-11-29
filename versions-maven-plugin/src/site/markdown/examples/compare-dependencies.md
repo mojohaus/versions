@@ -1,7 +1,3 @@
-title: Comparing dependency versions
-author: Paul Gier
-date: 2009-01-09
-
 <!---
 Copyright MojoHaus and Contributors
 

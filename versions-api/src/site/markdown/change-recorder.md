@@ -1,7 +1,3 @@
-title: Writing Your Own ChangeRecorder
-author: Slawomir Jaranowski
-date: 2022-11-20
-
 Writing Your Own ChangeRecorder
 ===============================
 

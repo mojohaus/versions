@@ -1,6 +1,3 @@
-title: FAQ
-author: Stephen Connolly
-
 <!---
 Copyright MojoHaus and Contributors
 

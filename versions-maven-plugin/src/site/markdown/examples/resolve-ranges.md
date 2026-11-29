@@ -1,7 +1,3 @@
-title: Resolve Ranges
-author: Paul Gier, Stephen Connolly
-date: 2009-04-20
-
 <!---
 Copyright MojoHaus and Contributors
 

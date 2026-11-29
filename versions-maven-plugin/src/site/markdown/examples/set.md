@@ -1,7 +1,3 @@
-title: Changing the project version
-author: Stephen Connolly
-date: 2009-05-25
-
 <!---
 Copyright MojoHaus and Contributors
 
