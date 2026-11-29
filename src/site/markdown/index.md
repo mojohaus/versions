@@ -1,5 +1,3 @@
-title: Versions
-
 <!---
 Copyright MojoHaus and Contributors
 

@@ -1,7 +1,3 @@
-title: Changing the version of an Aggregator
-author: Karl Heinz Marbaise
-date: 2017-06-17
-
 <!---
 Copyright MojoHaus and Contributors
 

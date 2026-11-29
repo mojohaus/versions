@@ -1,7 +1,3 @@
-title: Replacing -SNAPSHOT versions with their corresponding releases
-author: Stephen Connolly, Paul Gier
-date: 2009-04-20
-
 <!---
 Copyright MojoHaus and Contributors
 

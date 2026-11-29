@@ -1,7 +1,3 @@
-title: Introduction
-author: Stephen Connolly
-date: 2009-04-21
-
 <!---
 Copyright MojoHaus and Contributors
 

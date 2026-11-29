@@ -1,7 +1,3 @@
-title: Update Parent
-author: Stephen Connolly
-date: 2008-09-02
-
 <!---
 Copyright MojoHaus and Contributors
 

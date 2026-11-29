@@ -1,7 +1,3 @@
-title: Locking snapshot dependencies
-author: Stephen Connolly, Paul Gier
-date: 2009-04-20
-
 <!---
 Copyright MojoHaus and Contributors
 

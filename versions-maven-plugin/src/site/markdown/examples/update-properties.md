@@ -1,7 +1,3 @@
-title: Update Properties
-author: Stephen Connolly
-date: 2009-03-27
-
 <!---
 Copyright MojoHaus and Contributors
 

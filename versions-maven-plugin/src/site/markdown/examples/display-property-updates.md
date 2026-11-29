@@ -1,7 +1,3 @@
-title: Checking for new property-linked updates
-author: Stephen Connolly
-date: 2009-08-12
-
 <!---
 Copyright MojoHaus and Contributors
 

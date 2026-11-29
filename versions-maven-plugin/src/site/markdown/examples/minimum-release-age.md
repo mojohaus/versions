@@ -1,5 +1,3 @@
-title: Holding back recent releases
-
 <!---
 Copyright MojoHaus and Contributors
 
