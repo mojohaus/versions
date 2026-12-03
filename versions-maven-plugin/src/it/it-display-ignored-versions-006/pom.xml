@@ -1,0 +1,30 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>localhost</groupId>
+  <artifactId>it-display-ignored-versions-006</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>display-ignored-versions keeps the version of the snapshots the reactor supplies</name>
+
+  <modules>
+    <module>a</module>
+    <module>b</module>
+  </modules>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>@project.groupId@</groupId>
+        <artifactId>@project.artifactId@</artifactId>
+        <version>@project.version@</version>
+        <configuration>
+          <rulesUri>file:${maven.multiModuleProjectDirectory}/rule-set.xml</rulesUri>
+          <failOnIgnoredVersions>true</failOnIgnoredVersions>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>
