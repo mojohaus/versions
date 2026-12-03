@@ -27,6 +27,8 @@ project to the dependency management section of a remote project.
 produces a report of those dependencies which have newer versions available.
 * [versions:display-extension-updates](./display-extension-updates-mojo.html) scans a project's build and core
 extensions and produces a report of those extensions which have newer versions available.
+* [versions:display-ignored-versions](./display-ignored-versions-mojo.html) displays the dependencies, parents,
+plugins and extensions that the project uses in a version that the version rules ignore.
 * [versions:display-parent-updates](./display-parent-updates-mojo.html) displays any updates of the project's
 parent project.
 * [versions:display-plugin-updates](./display-plugin-updates-mojo.html) scans a project's plugins and produces a
@@ -132,6 +134,7 @@ you can take a look into the following examples:
 * [Checking for new dependency updates](./examples/display-dependency-updates.html)
 * [Checking for new plugin updates](./examples/display-plugin-updates.html)
 * [Checking for new property-linked updates](./examples/display-property-updates.html)
+* [Checking for artifacts used in an ignored version](./examples/display-ignored-versions.html)
 * [Updating the Parent version](./examples/update-parent.html)
 * [Updating a version specified in a property](./examples/update-properties.html)
 * [Fixing a multi-module build](./examples/update-child-modules.html)

@@ -1,0 +1,19 @@
+<ruleset>
+  <rules>
+    <rule groupId="localhost" artifactId="dummy-api">
+      <ignoreVersions>
+        <ignoreVersion>1.0</ignoreVersion>
+      </ignoreVersions>
+    </rule>
+    <rule groupId="localhost" artifactId="dummy-parent2">
+      <ignoreVersions>
+        <ignoreVersion type="range">[1.0,2.0)</ignoreVersion>
+      </ignoreVersions>
+    </rule>
+    <rule groupId="localhost" artifactId="dummy-impl">
+      <ignoreVersions>
+        <ignoreVersion>1.1</ignoreVersion>
+      </ignoreVersions>
+    </rule>
+  </rules>
+</ruleset>
