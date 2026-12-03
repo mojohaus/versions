@@ -1,0 +1,52 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>localhost</groupId>
+  <artifactId>it-display-ignored-versions-002</artifactId>
+  <version>1.0</version>
+  <packaging>pom</packaging>
+  <name>display-ignored-versions checks the resolved dependencies of the build plugins</name>
+
+  <build>
+    <plugins>
+      <!-- brings dummy-api in through its own POM, once transitively and once with a classifier;
+           its test dependency on dummy-api:1.1 is not used -->
+      <plugin>
+        <groupId>localhost</groupId>
+        <artifactId>dummy-plugin-with-dependencies</artifactId>
+        <version>1.0</version>
+        <dependencies>
+          <dependency>
+            <groupId>localhost</groupId>
+            <artifactId>dummy-impl</artifactId>
+            <version>1.1</version>
+          </dependency>
+        </dependencies>
+      </plugin>
+      <!-- the same dependency as above, declared with a range -->
+      <plugin>
+        <groupId>localhost</groupId>
+        <artifactId>dummy-plugin-without-dependencies</artifactId>
+        <version>1.0</version>
+        <dependencies>
+          <dependency>
+            <groupId>localhost</groupId>
+            <artifactId>dummy-impl</artifactId>
+            <version>[1.1,1.1]</version>
+          </dependency>
+        </dependencies>
+      </plugin>
+      <plugin>
+        <groupId>@project.groupId@</groupId>
+        <artifactId>@project.artifactId@</artifactId>
+        <version>@project.version@</version>
+        <configuration>
+          <rulesUri>file:${basedir}/rule-set.xml</rulesUri>
+          <failOnIgnoredVersions>true</failOnIgnoredVersions>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>
