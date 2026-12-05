@@ -293,6 +293,11 @@
         <artifactId>doxia-integration-tools</artifactId>
         <version>${doxia-sitetoolsVersion}</version>
       </dependency>
+      <dependency>
+        <groupId>org.apache.maven.doxia</groupId>
+        <artifactId>doxia-site-model</artifactId>
+        <version>${doxia-sitetoolsVersion}</version>
+      </dependency>
 
       <dependency>
         <groupId>org.apache.maven.shared</groupId>
