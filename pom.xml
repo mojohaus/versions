@@ -279,7 +279,7 @@
       <dependency>
         <groupId>org.codehaus.plexus</groupId>
         <artifactId>plexus-i18n</artifactId>
-        <version>1.2.0</version>
+        <version>1.2.1</version>
         <exclusions>
           <exclusion>
             <groupId>org.codehaus.plexus</groupId>
@@ -307,7 +307,7 @@
       <dependency>
         <groupId>org.codehaus.plexus</groupId>
         <artifactId>plexus-interactivity-api</artifactId>
-        <version>1.6.0</version>
+        <version>1.6.1</version>
       </dependency>
       <dependency>
         <groupId>org.apache.commons</groupId>
@@ -352,13 +352,13 @@
       <dependency>
         <groupId>org.codehaus.plexus</groupId>
         <artifactId>plexus-utils</artifactId>
-        <version>4.2.0</version>
+        <version>4.3.0</version>
       </dependency>
       <dependency>
         <groupId>org.codehaus.plexus</groupId>
         <artifactId>plexus-xml</artifactId>
         <!-- To keep Maven 3.x compatibility - use only 3.x versions -->
-        <version>3.1.1</version>
+        <version>3.1.2</version>
       </dependency>
 
       <!-- manage transitive dependencies due to security patches -->
@@ -380,7 +380,7 @@
       <dependency>
         <groupId>org.codehaus.plexus</groupId>
         <artifactId>plexus-archiver</artifactId>
-        <version>4.16.0</version>
+        <version>4.16.1</version>
       </dependency>
       <dependency>
         <groupId>javax.inject</groupId>
