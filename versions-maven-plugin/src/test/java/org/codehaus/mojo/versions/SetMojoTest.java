@@ -128,6 +128,7 @@ public class SetMojoTest {
                     nextSnapshotIndexToIncrement = 4;
                 }
             }.execute();
+            fail();
         } catch (MojoExecutionException e) {
             assertTextContains(e.getMessage(), "nextSnapshotIndexToIncrement is not valid when nextSnapshot is false");
         }
