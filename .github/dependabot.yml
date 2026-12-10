@@ -42,6 +42,8 @@ updates:
     # Report plugin: maven-site-plugin 3.22 and older load maven-reporting-api 4.0.0
     - dependency-name: "org.apache.maven.reporting:maven-reporting-api"
       versions: [">= 4.1.0"]
+    - dependency-name: "org.apache.maven.reporting:maven-reporting-impl"
+      versions: [">= 4.1.0"]
 - package-ecosystem: github-actions
   directory: "/"
   schedule:
