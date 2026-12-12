@@ -18,6 +18,7 @@ package org.codehaus.mojo.versions;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 
@@ -184,8 +185,8 @@ public class DisplayPluginUpdatesMojoTest {
                 Paths.get("src/test/resources/org/codehaus/mojo/display-plugin-updates/updates-only.xml"),
                 tempDir.resolve("pom.xml"));
         DisplayPluginUpdatesMojo mojo = createMojo();
-        mojo.repositorySystem = mockAetherRepositorySystem(
-                java.util.Collections.singletonMap("default-plugin", new String[] {"1.0.0", "2.0.0"}));
+        mojo.repositorySystem =
+                mockAetherRepositorySystem(Collections.singletonMap("default-plugin", new String[] {"1.0.0", "2.0.0"}));
         mojo.execute();
         List<String> output = Files.readAllLines(outputPath);
         assertAnyLineContains(output, "Require Maven 3.6.3 to use the following plugin updates:");

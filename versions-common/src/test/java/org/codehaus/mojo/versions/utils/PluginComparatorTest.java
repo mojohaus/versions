@@ -2,6 +2,7 @@ package org.codehaus.mojo.versions.utils;
 
 import org.apache.maven.model.Plugin;
 import org.apache.maven.model.ReportPlugin;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -121,7 +122,6 @@ class PluginComparatorTest {
         Object notAPlugin = new Object();
         Plugin p = plugin("g", "a", "1.0");
 
-        org.junit.jupiter.api.Assertions.assertThrows(
-                IllegalArgumentException.class, () -> PluginComparator.INSTANCE.compare(notAPlugin, p));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> PluginComparator.INSTANCE.compare(notAPlugin, p));
     }
 }

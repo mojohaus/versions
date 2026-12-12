@@ -28,6 +28,7 @@ import java.util.UUID;
 import org.apache.maven.model.Model;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.codehaus.mojo.versions.api.PomHelper;
+import org.eclipse.aether.RepositorySystem;
 import org.eclipse.aether.resolution.VersionRangeRequest;
 import org.eclipse.aether.resolution.VersionRangeResult;
 import org.junit.jupiter.api.AfterEach;
@@ -73,7 +74,7 @@ public class SetPropertyMojoTest {
         copyDir(Paths.get("src/test/resources/org/codehaus/mojo/set-property/null-new-version"), pomDir);
         SetPropertyMojo mojo = (SetPropertyMojo) mojos.lookup("set-property", pomDir);
 
-        mojo.repositorySystem = mock(org.eclipse.aether.RepositorySystem.class);
+        mojo.repositorySystem = mock(RepositorySystem.class);
         when(mojo.repositorySystem.resolveVersionRange(any(), any(VersionRangeRequest.class)))
                 .then(i -> new VersionRangeResult(i.getArgument(1)));
 
@@ -92,7 +93,7 @@ public class SetPropertyMojoTest {
         copyDir(Paths.get("src/test/resources/org/codehaus/mojo/set-property/null-new-version"), pomDir);
         SetPropertyMojo mojo = (SetPropertyMojo) mojos.lookup("set-property", pomDir);
 
-        mojo.repositorySystem = mock(org.eclipse.aether.RepositorySystem.class);
+        mojo.repositorySystem = mock(RepositorySystem.class);
         when(mojo.repositorySystem.resolveVersionRange(any(), any(VersionRangeRequest.class)))
                 .then(i -> new VersionRangeResult(i.getArgument(1)));
 
@@ -168,7 +169,7 @@ public class SetPropertyMojoTest {
         copyDir(Paths.get("src/test/resources/org/codehaus/mojo/set-property/empty-value"), pomDir);
         SetPropertyMojo mojo = (SetPropertyMojo) mojos.lookup("set-property", pomDir);
 
-        mojo.repositorySystem = mock(org.eclipse.aether.RepositorySystem.class);
+        mojo.repositorySystem = mock(RepositorySystem.class);
         when(mojo.repositorySystem.resolveVersionRange(any(), any(VersionRangeRequest.class)))
                 .then(i -> new VersionRangeResult(i.getArgument(1)));
 
@@ -215,7 +216,7 @@ public class SetPropertyMojoTest {
         copyDir(Paths.get(srcModule), pomDir);
         SetPropertyMojo mojo = (SetPropertyMojo) mojos.lookup("set-property", pomDir);
 
-        mojo.repositorySystem = mock(org.eclipse.aether.RepositorySystem.class);
+        mojo.repositorySystem = mock(RepositorySystem.class);
         when(mojo.repositorySystem.resolveVersionRange(any(), any(VersionRangeRequest.class)))
                 .then(i -> new VersionRangeResult(i.getArgument(1)));
 
@@ -238,7 +239,7 @@ public class SetPropertyMojoTest {
         Path childPomDir = pomDir.resolve("child");
         SetPropertyMojo mojo = (SetPropertyMojo) mojos.lookup("set-property", childPomDir);
 
-        mojo.repositorySystem = mock(org.eclipse.aether.RepositorySystem.class);
+        mojo.repositorySystem = mock(RepositorySystem.class);
         when(mojo.repositorySystem.resolveVersionRange(any(), any(VersionRangeRequest.class)))
                 .then(i -> new VersionRangeResult(i.getArgument(1)));
 
@@ -259,7 +260,7 @@ public class SetPropertyMojoTest {
         Path childPomDir = pomDir.resolve("child");
         SetPropertyMojo mojo = (SetPropertyMojo) mojos.lookup("set-property", childPomDir);
 
-        mojo.repositorySystem = mock(org.eclipse.aether.RepositorySystem.class);
+        mojo.repositorySystem = mock(RepositorySystem.class);
         when(mojo.repositorySystem.resolveVersionRange(any(), any(VersionRangeRequest.class)))
                 .then(i -> new VersionRangeResult(i.getArgument(1)));
 

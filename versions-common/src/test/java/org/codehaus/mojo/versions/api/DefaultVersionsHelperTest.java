@@ -33,6 +33,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Properties;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -219,7 +220,7 @@ class DefaultVersionsHelperTest {
                     new DefaultArtifactHandler("jar"));
         });
         MavenProject project = mock(MavenProject.class);
-        when(project.getProperties()).thenReturn(new java.util.Properties());
+        when(project.getProperties()).thenReturn(new Properties());
         return helper.getVersionPropertiesMap(VersionsHelper.VersionPropertiesMapRequest.builder()
                 .withMavenProject(project)
                 .withPropertyDefinitions(PROPERTY_NAMES.stream()

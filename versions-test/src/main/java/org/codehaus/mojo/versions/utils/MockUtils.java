@@ -32,6 +32,7 @@ import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.i18n.I18N;
 import org.eclipse.aether.RepositorySystem;
 import org.eclipse.aether.RepositorySystemSession;
+import org.eclipse.aether.artifact.DefaultArtifact;
 import org.eclipse.aether.repository.AuthenticationSelector;
 import org.eclipse.aether.repository.MirrorSelector;
 import org.eclipse.aether.repository.ProxySelector;
@@ -84,20 +85,19 @@ public final class MockUtils {
      * @return mocked {@linkplain org.eclipse.aether.RepositorySystem}
      */
     public static RepositorySystem mockAetherRepositorySystem(Map<String, String[]> versionMap) {
-        RepositorySystem repositorySystem = mock(org.eclipse.aether.RepositorySystem.class);
+        RepositorySystem repositorySystem = mock(RepositorySystem.class);
         prepareAetherRepositorySystemMockForVersionRange(repositorySystem, versionMap);
 
         try {
             when(repositorySystem.resolveArtifact(any(RepositorySystemSession.class), any(ArtifactRequest.class)))
                     .then(invocation -> {
                         ArtifactRequest request = invocation.getArgument(1);
-                        org.eclipse.aether.artifact.Artifact copiedArtifact =
-                                new org.eclipse.aether.artifact.DefaultArtifact(
-                                        request.getArtifact().getGroupId(),
-                                        request.getArtifact().getArtifactId(),
-                                        request.getArtifact().getClassifier(),
-                                        request.getArtifact().getExtension(),
-                                        request.getArtifact().getVersion());
+                        org.eclipse.aether.artifact.Artifact copiedArtifact = new DefaultArtifact(
+                                request.getArtifact().getGroupId(),
+                                request.getArtifact().getArtifactId(),
+                                request.getArtifact().getClassifier(),
+                                request.getArtifact().getExtension(),
+                                request.getArtifact().getVersion());
                         copiedArtifact.setFile(mock(File.class));
                         return new ArtifactResult(request).setArtifact(copiedArtifact);
                     });
