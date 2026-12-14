@@ -27,6 +27,7 @@ import java.nio.file.Path;
 import java.nio.file.attribute.FileTime;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -56,6 +57,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.mockito.ArgumentCaptor;
+import org.mockito.ArgumentMatchers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -166,7 +168,7 @@ class ArtifactAgeServiceTest {
 
     private List<String> filter(ArtifactAgeService service, Artifact artifact, String... versions) throws Exception {
         VersionRangeResult range = new VersionRangeResult(new VersionRangeRequest());
-        List<Version> parsed = new java.util.ArrayList<>();
+        List<Version> parsed = new ArrayList<>();
         for (String v : versions) {
             Version version = version(v);
             parsed.add(version);
@@ -413,8 +415,7 @@ class ArtifactAgeServiceTest {
 
         filter(service(7), artifact("g", "a", "1.0"), "2.0");
 
-        verify(repositorySystem)
-                .resolveArtifact(org.mockito.ArgumentMatchers.same(session), any(ArtifactRequest.class));
+        verify(repositorySystem).resolveArtifact(ArgumentMatchers.same(session), any(ArtifactRequest.class));
         assertTrue(service(1).isEnabled());
         assertFalse(service(0).isEnabled());
     }

@@ -233,7 +233,7 @@ public class DefaultResolverAdapter implements ResolverAdapter {
             VersionRangeResult versionRangeResult =
                     repositorySystem.resolveVersionRange(mavenSession.getRepositorySession(), versionRangeRequest);
 
-            Stream<org.eclipse.aether.version.Version> versions = versionRangeResult.getVersions().stream();
+            Stream<Version> versions = versionRangeResult.getVersions().stream();
             versions = artifactAgeService.filterVersionsByAge(artifact, versions, versionRangeResult);
 
             ArtifactVersions result = new ArtifactVersions(

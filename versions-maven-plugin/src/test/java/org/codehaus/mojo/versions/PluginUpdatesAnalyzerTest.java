@@ -171,9 +171,7 @@ public class PluginUpdatesAnalyzerTest {
         PluginUpdatesAnalyzer analyzer = analyzer(null);
         ProjectBuildingResult result = mock(ProjectBuildingResult.class);
         when(result.getProject()).thenReturn(new MavenProject());
-        org.mockito.Mockito.doReturn(result)
-                .when(builder)
-                .build(any(Artifact.class), eq(true), any(ProjectBuildingRequest.class));
+        Mockito.doReturn(result).when(builder).build(any(Artifact.class), eq(true), any(ProjectBuildingRequest.class));
         PluginUpdateAnalysis analysis = analyzer.analyze(plugin(), "1.0");
         assertEquals("3.0", analysis.getCompatibleVersion().toString());
         assertNull(analysis.getRequiredMavenVersion());
