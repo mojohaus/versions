@@ -223,11 +223,11 @@ public class ResolveRangesMojo extends AbstractVersionsDependencyUpdaterMojo {
         // project may have already had their range resolved [MNG-4138]
         if (hasDependencyManagement() && hasDependenciesInDependencyManagement() && getProcessDependencyManagement()) {
             getLog().debug("processing dependencyManagement of " + getProject().getId());
-            resolveRanges(pom, getProject().getModel().getDependencyManagement().getDependencies());
+            resolveRanges(pom, getProject().getModel().getDependencyManagement().getDependencies(), true);
         }
         if (getProject().getDependencies() != null && getProcessDependencies()) {
             getLog().debug("processing dependencies of " + getProject().getId());
-            resolveRanges(pom, getProject().getModel().getDependencies());
+            resolveRanges(pom, getProject().getModel().getDependencies(), false);
         }
         if (hasParent() && getProcessParent()) {
             getLog().debug("processing parent " + getProject().getId());
@@ -286,7 +286,15 @@ public class ResolveRangesMojo extends AbstractVersionsDependencyUpdaterMojo {
         }
     }
 
-    private void resolveRanges(MutableXMLStreamReader pom, Collection<Dependency> dependencies)
+    /**
+     * Resolves the version ranges of the given dependencies.
+     *
+     * @param pom the POM to update
+     * @param dependencies the dependencies to process
+     * @param managed {@code true} for the entries of {@code dependencyManagement}, which are resolved against their own
+     *        version: a direct dependency with the same coordinates may have a different version
+     */
+    private void resolveRanges(MutableXMLStreamReader pom, Collection<Dependency> dependencies, boolean managed)
             throws XMLStreamException, MojoExecutionException, VersionRetrievalException {
 
         for (Dependency dep : dependencies) {
@@ -307,7 +315,7 @@ public class ResolveRangesMojo extends AbstractVersionsDependencyUpdaterMojo {
             Matcher versionMatcher = matchRangeRegex.matcher(dep.getVersion());
 
             if (versionMatcher.find()) {
-                Artifact artifact = this.toArtifact(dep);
+                Artifact artifact = managed ? artifactFactory.createArtifact(dep) : this.toArtifact(dep);
 
                 if (artifact != null && isIncluded(artifact)) {
                     getLog().debug("Resolving version range for dependency: " + artifact);
