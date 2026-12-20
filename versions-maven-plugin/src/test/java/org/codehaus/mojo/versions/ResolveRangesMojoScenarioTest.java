@@ -79,6 +79,29 @@ class ResolveRangesMojoScenarioTest {
     }
 
     @Test
+    @InjectMojo(goal = "resolve-ranges", pom = "managed-unresolvable-range/pom.xml")
+    @MojoParameter(name = "failIfNotResolved", value = "true")
+    @MojoParameter(name = "processDependencies", value = "false")
+    void failsOnAnUnresolvableManagedRangeNextToADirectDependency(ResolveRangesMojo mojo) {
+        mojo.repositorySystem = ItRepository.repositorySystem();
+
+        MojoExecutionException e = assertThrows(MojoExecutionException.class, mojo::execute);
+        assertTrue(e.getMessage().contains("localhost:dummy-api"), e.getMessage());
+    }
+
+    @Test
+    @InjectMojo(goal = "resolve-ranges", pom = "managed-range/pom.xml")
+    @MojoParameter(name = "processDependencies", value = "false")
+    void resolvesAManagedRangeAgainstItsOwnConstraint(ResolveRangesMojo mojo) throws Exception {
+        mojo.repositorySystem = ItRepository.repositorySystem();
+        mojo.execute();
+
+        String pom = new String(Files.readAllBytes(mojo.getProject().getFile().toPath()), StandardCharsets.UTF_8);
+        // the managed range resolves to its highest version; the direct dependency keeps its own version
+        assertTextContains(pom, "<version>1.1.3</version>", "<version>1.1.1</version>");
+    }
+
+    @Test
     @InjectMojo(goal = "resolve-ranges", pom = "resolve-ranges-001/pom.xml")
     @MojoParameter(name = "failIfNotResolved", value = "true")
     void resolvableRangesPassWithFailIfNotResolved(ResolveRangesMojo mojo) throws Exception {
