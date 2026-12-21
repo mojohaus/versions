@@ -120,6 +120,14 @@ public class PomHelper {
             + "((/dependencyManagement)|(/build(/pluginManagement)?/plugins/plugin))?"
             + "/dependencies/dependency");
 
+    private static final Pattern PATTERN_PROJECT_MANAGED_DEPENDENCY =
+            Pattern.compile("/project" + "(/profiles/profile)?" + "/dependencyManagement/dependencies/dependency");
+
+    private static final Pattern PATTERN_PROJECT_MANAGED_DEPENDENCY_VERSION =
+            Pattern.compile("/project" + "(/profiles/profile)?"
+                    + "/dependencyManagement/dependencies/dependency"
+                    + "((/groupId)|(/artifactId)|(/version))");
+
     private static final Pattern PATTERN_PROJECT_DEPENDENCY_VERSION =
             Pattern.compile("/project" + "(/profiles/profile)?"
                     + "((/dependencyManagement)|(/build(/pluginManagement)?/plugins/plugin))?"
@@ -439,7 +447,6 @@ public class PomHelper {
      * @return <code>true</code> if a replacement was made.
      * @throws XMLStreamException if something went wrong.
      */
-    @SuppressWarnings("checkstyle:MethodLength")
     public static boolean setDependencyVersion(
             final MutableXMLStreamReader pom,
             final String groupId,
@@ -449,6 +456,40 @@ public class PomHelper {
             final Model model,
             final Log logger)
             throws XMLStreamException {
+        return setDependencyVersion(pom, groupId, artifactId, oldVersion, newVersion, model, logger, false);
+    }
+
+    /**
+     * Searches the pom re-defining the specified dependency to the specified version, optionally only in the
+     * {@code dependencyManagement} sections (of the project and of its profiles).
+     *
+     * @param pom         The pom to modify.
+     * @param groupId     The groupId of the dependency.
+     * @param artifactId  The artifactId of the dependency.
+     * @param oldVersion  The old version of the dependency.
+     * @param newVersion  The new version of the dependency.
+     * @param model       The model to getModel the project properties from.
+     * @param logger      The logger to use.
+     * @param managedOnly if <code>true</code>, only the declarations in <code>dependencyManagement</code> are
+     *                    considered; the dependencies declared outside of it are left untouched
+     * @return <code>true</code> if a replacement was made.
+     * @throws XMLStreamException if something went wrong.
+     * @since 2.26.1
+     */
+    @SuppressWarnings({"checkstyle:MethodLength", "checkstyle:ParameterNumber"})
+    public static boolean setDependencyVersion(
+            final MutableXMLStreamReader pom,
+            final String groupId,
+            final String artifactId,
+            final String oldVersion,
+            final String newVersion,
+            final Model model,
+            final Log logger,
+            final boolean managedOnly)
+            throws XMLStreamException {
+        final Pattern dependencyPattern = managedOnly ? PATTERN_PROJECT_MANAGED_DEPENDENCY : PATTERN_PROJECT_DEPENDENCY;
+        final Pattern dependencyVersionPattern =
+                managedOnly ? PATTERN_PROJECT_MANAGED_DEPENDENCY_VERSION : PATTERN_PROJECT_DEPENDENCY_VERSION;
         Map<String, String> implicitProperties = getImplicitProperties(pom, model);
 
         String path = "";
@@ -464,7 +505,7 @@ public class PomHelper {
             if (pom.isStartElement()) {
                 stack.push(path);
                 path = path + "/" + pom.getLocalName();
-                if (PATTERN_PROJECT_DEPENDENCY.matcher(path).matches()) {
+                if (dependencyPattern.matcher(path).matches()) {
                     // we're in a new match scope
                     // reset any previous partial matches
                     inMatchScope = true;
@@ -475,7 +516,7 @@ public class PomHelper {
                     haveArtifactId = false;
                     haveOldVersion = false;
                 } else if (inMatchScope
-                        && PATTERN_PROJECT_DEPENDENCY_VERSION.matcher(path).matches()) {
+                        && dependencyVersionPattern.matcher(path).matches()) {
                     if ("groupId".equals(pom.getLocalName())) {
                         haveGroupId =
                                 groupId.equals(evaluate(pom.getElementText().trim(), implicitProperties, logger));
@@ -489,8 +530,7 @@ public class PomHelper {
             }
             // for empty elements, pom can be both start- and end element
             if (pom.isEndElement()) {
-                if (PATTERN_PROJECT_DEPENDENCY_VERSION.matcher(path).matches()
-                        && "version".equals(pom.getLocalName())) {
+                if (dependencyVersionPattern.matcher(path).matches() && "version".equals(pom.getLocalName())) {
                     pom.mark(END);
                     String compressedPomVersion = StringUtils.deleteWhitespace(
                             pom.getBetween(START, END).trim());
@@ -502,7 +542,7 @@ public class PomHelper {
                         // fall back to string comparison
                         haveOldVersion = compressedOldVersion.equals(compressedPomVersion);
                     }
-                } else if (PATTERN_PROJECT_DEPENDENCY.matcher(path).matches()) {
+                } else if (dependencyPattern.matcher(path).matches()) {
                     if (inMatchScope
                             && pom.hasMark(START)
                             && pom.hasMark(END)
