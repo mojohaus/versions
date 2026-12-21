@@ -88,4 +88,36 @@ class ResolveRangesMojoScenarioTest {
         String pom = new String(Files.readAllBytes(mojo.getProject().getFile().toPath()), StandardCharsets.UTF_8);
         assertTextContains(pom, "<version>1.4</version>", "<version>1.1.3</version>");
     }
+
+    @Test
+    @InjectMojo(goal = "resolve-ranges", pom = "singleton-managed-range/pom.xml")
+    @MojoParameter(name = "processDependencies", value = "false")
+    void resolvesASingleVersionManagedRange(ResolveRangesMojo mojo) throws Exception {
+        mojo.repositorySystem = ItRepository.repositorySystem();
+        mojo.execute();
+
+        String pom = new String(Files.readAllBytes(mojo.getProject().getFile().toPath()), StandardCharsets.UTF_8);
+        // [1.1.2] has no comma, but it is a range like [1.1.2,1.1.2]
+        assertTextContains(pom, "<version>1.1.2</version>");
+    }
+
+    @Test
+    @InjectMojo(goal = "resolve-ranges", pom = "singleton-property-range/pom.xml")
+    void resolvesASingleVersionPropertyRange(ResolveRangesMojo mojo) throws Exception {
+        mojo.repositorySystem = ItRepository.repositorySystem();
+        mojo.execute();
+
+        String pom = new String(Files.readAllBytes(mojo.getProject().getFile().toPath()), StandardCharsets.UTF_8);
+        assertTextContains(pom, "<api>1.1.2</api>");
+    }
+
+    @Test
+    @InjectMojo(goal = "resolve-ranges", pom = "unresolved-singleton-range/pom.xml")
+    @MojoParameter(name = "failIfNotResolved", value = "true")
+    void failsOnAnUnresolvableSingleVersionRange(ResolveRangesMojo mojo) {
+        mojo.repositorySystem = ItRepository.repositorySystem();
+
+        MojoExecutionException e = assertThrows(MojoExecutionException.class, mojo::execute);
+        assertTrue(e.getMessage().contains("localhost:dummy-api"), e.getMessage());
+    }
 }
