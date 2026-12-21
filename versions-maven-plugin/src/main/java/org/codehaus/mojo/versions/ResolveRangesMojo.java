@@ -165,9 +165,10 @@ public class ResolveRangesMojo extends AbstractVersionsDependencyUpdaterMojo {
     // ------------------------------ FIELDS ------------------------------
 
     /**
-     * Pattern to match a version range. For example 1.0-20090128.202731-1
+     * Pattern that finds a version range: a comma, as in {@code [1.0,2.0)}, or an opening bracket, as in the
+     * single-version range {@code [1.0]}.
      */
-    private final Pattern matchRangeRegex = Pattern.compile(",");
+    private final Pattern matchRangeRegex = Pattern.compile("[,\\[]");
 
     // ------------------------------ METHODS --------------------------
 
