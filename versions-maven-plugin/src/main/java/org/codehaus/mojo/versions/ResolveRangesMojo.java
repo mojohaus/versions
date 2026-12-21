@@ -340,7 +340,8 @@ public class ResolveRangesMojo extends AbstractVersionsDependencyUpdaterMojo {
                                 dep.getVersion(),
                                 artifactVersion,
                                 getProject().getModel(),
-                                getLog())) {
+                                getLog(),
+                                managed)) {
                             getLog().debug("Version set to " + artifactVersion + " for dependency: " + artifact);
                         } else {
                             getLog().debug("Could not find the version tag for dependency " + artifact + " in project "

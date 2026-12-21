@@ -40,6 +40,7 @@ import java.util.stream.Stream;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.maven.model.Model;
+import org.apache.maven.model.Profile;
 import org.apache.maven.model.io.DefaultModelWriter;
 import org.apache.maven.model.io.ModelWriter;
 import org.apache.maven.model.io.xpp3.MavenXpp3Reader;
@@ -253,6 +254,65 @@ class PomHelperTest {
                                     && "artifactC".equals(d.getArtifactId())
                                     && "newVersion".equals(d.getVersion())),
                     () -> String.valueOf(newModel.getProfiles().get(0).getDependencies()));
+        }
+    }
+
+    private static final String MANAGED_AND_DIRECT_POM = "<project>"
+            + "<dependencyManagement><dependencies><dependency><groupId>g</groupId><artifactId>a</artifactId>"
+            + "<version>[1,3]</version></dependency></dependencies></dependencyManagement>"
+            + "<dependencies><dependency><groupId>g</groupId><artifactId>a</artifactId>"
+            + "<version>2</version></dependency></dependencies>"
+            + "<profiles><profile><id>p</id>"
+            + "<dependencyManagement><dependencies><dependency><groupId>g</groupId><artifactId>a</artifactId>"
+            + "<version>[1,3]</version></dependency></dependencies></dependencyManagement>"
+            + "<dependencies><dependency><groupId>g</groupId><artifactId>a</artifactId>"
+            + "<version>2</version></dependency></dependencies>"
+            + "</profile></profiles></project>";
+
+    @Test
+    void testSetDependencyVersionManagedOnlyLeavesDirectDependenciesAlone() throws Exception {
+        Model model = new MavenXpp3Reader().read(new StringReader(MANAGED_AND_DIRECT_POM));
+        try (MutableXMLStreamReader pom =
+                new MutableXMLStreamReader(toInputStream(MANAGED_AND_DIRECT_POM, defaultCharset()), PATH)) {
+            assertTrue(PomHelper.setDependencyVersion(pom, "g", "a", "[1,3]", "3", model, log, true));
+            Model newModel = new MavenXpp3Reader().read(new StringReader(pom.getSource()));
+            assertEquals(
+                    "3",
+                    newModel.getDependencyManagement().getDependencies().get(0).getVersion());
+            assertEquals("2", newModel.getDependencies().get(0).getVersion());
+            Profile profile = newModel.getProfiles().get(0);
+            assertEquals(
+                    "3",
+                    profile.getDependencyManagement().getDependencies().get(0).getVersion());
+            assertEquals("2", profile.getDependencies().get(0).getVersion());
+        }
+    }
+
+    @Test
+    void testSetDependencyVersionManagedOnlyDoesNotMatchDirectDependencies() throws Exception {
+        Model model = new MavenXpp3Reader().read(new StringReader(MANAGED_AND_DIRECT_POM));
+        try (MutableXMLStreamReader pom =
+                new MutableXMLStreamReader(toInputStream(MANAGED_AND_DIRECT_POM, defaultCharset()), PATH)) {
+            // only the direct dependencies have version 2 as such, but 2 also overlaps the managed range [1,3]
+            assertTrue(PomHelper.setDependencyVersion(pom, "g", "a", "2", "9", model, log, true));
+            Model newModel = new MavenXpp3Reader().read(new StringReader(pom.getSource()));
+            assertEquals("2", newModel.getDependencies().get(0).getVersion());
+            assertEquals(
+                    "2", newModel.getProfiles().get(0).getDependencies().get(0).getVersion());
+        }
+    }
+
+    @Test
+    void testSetDependencyVersionWithoutScopeStillUpdatesBoth() throws Exception {
+        Model model = new MavenXpp3Reader().read(new StringReader(MANAGED_AND_DIRECT_POM));
+        try (MutableXMLStreamReader pom =
+                new MutableXMLStreamReader(toInputStream(MANAGED_AND_DIRECT_POM, defaultCharset()), PATH)) {
+            assertTrue(PomHelper.setDependencyVersion(pom, "g", "a", "2", "3", model, log));
+            Model newModel = new MavenXpp3Reader().read(new StringReader(pom.getSource()));
+            assertEquals(
+                    "3",
+                    newModel.getDependencyManagement().getDependencies().get(0).getVersion());
+            assertEquals("3", newModel.getDependencies().get(0).getVersion());
         }
     }
 

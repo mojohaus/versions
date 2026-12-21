@@ -15,16 +15,20 @@ package org.codehaus.mojo.versions;
  *  limitations under the License.
  */
 
+import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 
 import org.apache.maven.api.plugin.testing.Basedir;
 import org.apache.maven.api.plugin.testing.InjectMojo;
 import org.apache.maven.api.plugin.testing.MojoParameter;
+import org.apache.maven.model.Model;
+import org.apache.maven.model.io.xpp3.MavenXpp3Reader;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.junit.jupiter.api.Test;
 
 import static org.codehaus.mojo.versions.utils.TextAssertions.assertTextContains;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -99,6 +103,25 @@ class ResolveRangesMojoScenarioTest {
         String pom = new String(Files.readAllBytes(mojo.getProject().getFile().toPath()), StandardCharsets.UTF_8);
         // the managed range resolves to its highest version; the direct dependency keeps its own version
         assertTextContains(pom, "<version>1.1.3</version>", "<version>1.1.1</version>");
+    }
+
+    @Test
+    @InjectMojo(goal = "resolve-ranges", pom = "managed-range-overlap/pom.xml")
+    @MojoParameter(name = "processDependencies", value = "false")
+    void leavesADirectDependencyInsideTheManagedRangeAlone(ResolveRangesMojo mojo) throws Exception {
+        mojo.repositorySystem = ItRepository.repositorySystem();
+        mojo.execute();
+
+        Model model;
+        try (Reader reader = Files.newBufferedReader(mojo.getProject().getFile().toPath(), StandardCharsets.UTF_8)) {
+            model = new MavenXpp3Reader().read(reader);
+        }
+        // project/dependencyManagement/dependencies
+        assertEquals(
+                "1.1.3",
+                model.getDependencyManagement().getDependencies().get(0).getVersion());
+        // project/dependencies
+        assertEquals("1.1.2", model.getDependencies().get(0).getVersion());
     }
 
     @Test
