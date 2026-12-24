@@ -27,7 +27,8 @@ issue or write to the [mailing list](https://www.mojohaus.org/versions/mailing-l
 
 Pull requests are squash-merged, and the release notes are built from their titles and labels,
 so the title should describe the change for a user. [AGENTS.md](AGENTS.md) describes the modules,
-the build gates and how the tests are written; it applies to human contributors as well.
+the build gates and how the tests are written; it applies to human contributors as well. Report security issues privately, as the
+[MojoHaus security policy](https://github.com/mojohaus/.github/blob/master/SECURITY.md) describes.
 
 ## Releasing
 
