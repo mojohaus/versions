@@ -1,33 +1,21 @@
-# AGENTS.md for versions
+# Versions
 
-The [MojoHaus contributing guide](https://github.com/mojohaus/.github/blob/master/CONTRIBUTING.md) covers the build, formatting, compatibility and pull requests. In short: one concern per pull request, a bug fix carries a test that fails without it, ask on the issue before changing a goal, parameter or default, and report vulnerabilities privately. This file adds only what is easy to miss here; [versions-maven-plugin/AGENTS.md](versions-maven-plugin/AGENTS.md) covers the integration tests.
+Follow the [MojoHaus guide](https://github.com/mojohaus/.github/blob/master/CONTRIBUTING.md). Report vulnerabilities privately. Keep one concern per PR. Discuss goal, parameter and default changes first. Show failing then passing regression tests.
 
-## Modules
+## Compatibility
 
-- `versions-maven-plugin`: goals, reports and their tests.
-- `versions-common`: version lookup, version rules and POM rewriting.
-- `versions-api`: change recording (`ChangeRecorder`, `VersionChange`).
-- `versions-model` and `versions-model-report`: Modello models. Edit the `.mdo` files, not the generated classes.
-- `versions-enforcer`: Enforcer rules, with their own integration tests.
-- `versions-test`: shared test utilities. Its public classes need complete Javadoc, including `@param`, or the site build fails.
-
-## Code
-
-- animal-sniffer checks main code against the Java 8 API.
-- The plugin compiles against Maven 3.9.x and Resolver 1.9.x (`mavenVersion` in the root POM) so that it keeps running on Maven 3.9.0. Do not move either to 3.10 or 2.x.
-- Protected methods of the mojo base classes, such as `AbstractVersionsUpdaterMojo`, are API for subclasses in other plugins. Deprecate them; remove them only in a major version.
+- Target Java 8 (animal-sniffer), Maven 3.9.0 and Resolver 1.9.x. Keep Maven below 3.10, Mockito below 5 and plexus-xml below 4.
+- Deprecate protected mojo methods (including `AbstractVersionsUpdaterMojo`) before removal in a major release. Other plugins subclass them.
+- Edit Modello `.mdo` sources in versions-model and versions-model-report. Public versions-test utilities need complete Javadoc including `@param` for the site.
 
 ## Tests
 
-- Mojo tests use `@ProjectMojoTest` and a `ProjectMojos` parameter, whose `lookup(goal, pomDir)` builds the project from the test POM as a real build does. `ItRepository` offers the versions in `src/it-repo`; tests never resolve real-world artifacts. For text output, use `TextAssertions` from `versions-test`.
-- POMs under `src/it`, `src/it-repo` and `src/test/resources` pin old versions on purpose, some with known vulnerabilities. Do not update them, and close security-update pull requests for them.
-- Mockito stays below 5 because the build runs on JDK 8, and plexus-xml below 4 because 4.x needs the Maven 4 XML API.
+- See [plugin ITs](versions-maven-plugin/AGENTS.md) for goals and reports. versions-common handles lookup, rules and POM rewrites. Assert both intended edits and preservation of unrelated entries.
+- Use `@ProjectMojoTest`, `ProjectMojos.lookup(goal, pomDir)` and `TextAssertions`. Resolve only from `ItRepository` fixtures in `src/it-repo`. Keep deliberate pins there, in `src/it` and in `src/test/resources`. Close security-update PRs for those pins.
 
 ## Documentation
 
-- A goal or parameter is documented in its Javadoc: give a new `@Parameter` a description, its default and `@since`.
-- `versions-api/src/site/markdown` documents the extension API, and `versions-enforcer/src/site/markdown/index.md` the `maxDependencyUpdates` rule.
-- Never rename a published page or heading; both are URLs. Keep the module's `site.xml` in sync when you add or remove a page.
-- Only pages that use Velocity are `.md.vm`. Examples show the plugin without a version, or with `<version><!-- latest release --></version>`, and never a snapshot unless snapshots are the subject.
-- Spotless also formats Markdown, including tables.
+- Document goals in Javadoc. Give each new `@Parameter` a description, default and `@since`.
+- Document change recording (`ChangeRecorder`, `VersionChange`) under `versions-api/src/site/markdown` and `maxDependencyUpdates` in `versions-enforcer/src/site/markdown/index.md`. Enforcer has dedicated ITs.
+- Preserve published pages and headings. Update `site.xml`. Reserve `.md.vm` for Velocity. Omit example versions or use `<version><!-- latest release --></version>` unless explaining snapshots. Spotless formats Markdown tables too.
 
