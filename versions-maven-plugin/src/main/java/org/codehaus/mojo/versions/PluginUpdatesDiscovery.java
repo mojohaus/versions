@@ -537,10 +537,6 @@ final class PluginUpdatesDiscovery {
         return plugin;
     }
 
-    private static Stream<Plugin> toPlugins(Collection<ReportPlugin> reportPlugins) {
-        return reportPlugins.stream().map(PluginUpdatesDiscovery::toPlugin);
-    }
-
     private Map<String, String> getReportPlugins(Model model, boolean onlyIncludeInherited) {
         return Stream.concat(
                         ofNullable(model.getReporting())
