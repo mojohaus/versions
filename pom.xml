@@ -124,7 +124,7 @@
     <minimalMavenBuildVersion>3.9.0</minimalMavenBuildVersion>
 
     <doxiaVersion>2.2.0</doxiaVersion>
-    <doxia-sitetoolsVersion>2.2.0</doxia-sitetoolsVersion>
+    <doxia-sitetoolsVersion>2.2.1</doxia-sitetoolsVersion>
     <reportingApiVersion>4.0.0</reportingApiVersion>
     <reportingImplVersion>4.0.0</reportingImplVersion>
 
