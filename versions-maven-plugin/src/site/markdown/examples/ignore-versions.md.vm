@@ -65,3 +65,6 @@ You will only see stable updates:
 org.apache.maven:maven-core ........ 3.2.5 -> 3.9.2
 ```
 
+
+To find the artifacts that a project already uses in an ignored version, see
+[Checking for artifacts used in an ignored version](display-ignored-versions.html).

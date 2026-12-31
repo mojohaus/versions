@@ -1,0 +1,19 @@
+<ruleset>
+  <rules>
+    <rule groupId="org.apache.maven" artifactId="maven-plugin-api">
+      <ignoreVersions>
+        <ignoreVersion>3.0</ignoreVersion>
+      </ignoreVersions>
+    </rule>
+    <rule groupId="org.slf4j" artifactId="slf4j-api">
+      <ignoreVersions>
+        <ignoreVersion>1.7.36</ignoreVersion>
+      </ignoreVersions>
+    </rule>
+    <rule groupId="org.codehaus.plexus" artifactId="plexus-utils">
+      <ignoreVersions>
+        <ignoreVersion>2.0.4</ignoreVersion>
+      </ignoreVersions>
+    </rule>
+  </rules>
+</ruleset>
