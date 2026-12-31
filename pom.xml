@@ -119,6 +119,8 @@
   </ciManagement>
 
   <properties>
+    <!-- Mojo Parent 98 pins Groovy 4.0.33, which cannot read JDK 28 class files. -->
+    <maven-invoker-plugin.groovy.version>4.0.34</maven-invoker-plugin.groovy.version>
     <mavenVersion>3.9.16</mavenVersion>
     <!-- the plugin runs on, and builds with, Maven 3.9.0 and later -->
     <minimalMavenBuildVersion>3.9.0</minimalMavenBuildVersion>
